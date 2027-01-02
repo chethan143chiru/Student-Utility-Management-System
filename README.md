@@ -1,96 +1,47 @@
-# Student Utility Management System 🎓  
-**Python + Flask + SQLite — Mini Project**
+# Student Utility Management System
 
-The **Student Utility Management System** is a web-based mini project developed using **Python (Flask)** and **SQLite**.  
-It is designed to help educational institutions manage **student profiles, notes, tasks, class schedules**, and deleted data efficiently with a clear **Admin–Student access model**.
+**Academic CRUD application · Flask + SQLite**
 
-This project demonstrates practical use of backend logic, database management, authentication, and CRUD operations in a simple, understandable architecture.
+A local student administration prototype with separate admin and student dashboards for academic content.
 
----
+## Features
 
-## 🎯 Project Objectives
+- Admin and student login.
+- Student registration, editing and deletion.
+- Notes, tasks and class schedule management.
+- Student dashboard for viewing academic information.
+- Trash storage and restoration/permanent-deletion routes.
 
-- Manage student information digitally
-- Provide a centralized system for academic utilities
-- Enable admins to control student data
-- Allow students to track tasks, notes, and schedules
-- Implement soft delete with a Trash system
-- Use SQLite for lightweight local persistence
+The current delete handlers also place notes, tasks and schedules into trash. Student-only trash is a desired future change, not the current behavior.
 
----
+## Stack
 
-## 👥 User Roles
+Python, Flask, SQLite, HTML, CSS and Jinja2.
 
-### 👑 Admin
-- Login to admin dashboard
-- Register and edit student profiles
-- Manage all students’ notes, tasks, and classes
-- Restore or permanently delete records from Trash
+## Architecture
 
-### 🎓 Student
-- Login to student dashboard
-- View personal profile
-- Manage personal notes and tasks
-- View assigned class schedules
+Browser → Flask routes → SQLite tables → Jinja2 templates.
 
----
+## Setup
 
-## ✨ Features
-
-### 🔐 Authentication
-- Secure login system
-- Role-based dashboards (Admin / Student)
-
-### 🎓 Student Management
-- Register new students
-- Edit existing student details
-- View all registered students
-
-### 📝 Notes Management
-- Add, view, and delete notes
-- Soft delete support
-
-### ✅ Task Management
-- Create and manage tasks
-- Track pending work
-
-### 🗓 Class Management
-- Add and manage class schedules
-- Central academic planning
-
-### ♻ Trash System
-- Deleted items moved to Trash
-- Restore or permanently delete records
-
----
-
-## 🛠 Technologies Used
-
-- **Python 3**
-- **Flask**
-- **SQLite**
-- **HTML5**
-- **CSS3**
-- **Jinja2 Templates**
-
----
-
-## 📂 Project Structure (Actual)
-
-
----
-
-## ⚙️ Installation & Setup
-
-### ✅ Requirements
-- Python **3.10+**
-- pip (Python package manager)
-
----
-
-### 🚀 Step-by-Step Setup
-
-#### 1️⃣ Clone the Repository
 ```bash
 git clone https://github.com/chethan143chiru/Student-Utility-Management-System.git
-cd Student-Utility-Management-System
+cd Student-Utility-Management-System/Student-Utility-Management-System
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install Flask
+python app.py
+```
+
+Run only with fictional records in a local development environment.
+
+## Source map
+
+- [app.py](Student-Utility-Management-System/app.py) — database initialization, sessions and CRUD routes
+- [admin](Student-Utility-Management-System/admin) — admin interface
+- [student](Student-Utility-Management-System/student) — student and trash interfaces
+- [static](Student-Utility-Management-System/static) — styles
+
+## Security and next steps
+
+This prototype contains hardcoded admin credentials, direct password comparisons and data-modifying GET routes. Before deployment, hash passwords, move credentials out of source, protect mutations with POST and CSRF controls, verify authorization and restrict trash restoration to students as intended. Do not use committed databases containing real student information.
